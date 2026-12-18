@@ -14,7 +14,13 @@ Find out whether the local Roblox Studio MCP helper is responding, how many Stud
 2. Keep the terminal window open while you work. If the browser doesn’t open, copy the address from the terminal.
 3. Click **Quit StudioLinkCheck** when you’re done. Closing the tab alone leaves the app running.
 
-This beta is unsigned. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/StudioLinkCheck/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\StudioLinkCheck.exe` in PowerShell from your download folder.
+## Signature and checksums
+
+The Windows EXE is signed with the **self-signed mvrkydev certificate** also used for Lumen. It has no public certificate authority backing, so Windows may still warn about the publisher. You can check the file without installing the certificate or changing your trust settings.
+
+Certificate fingerprint (SHA-256) · `353DEEF1CB72949AD67140547FFEECDF05E0FFB63DAF9AFEF495AA5CC7D85C1D`
+
+The signed EXE replaces the original unsigned download for this beta. The app code is unchanged. Signing changes the file hash. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/StudioLinkCheck/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\StudioLinkCheck.exe` in PowerShell from your download folder.
 
 The interface runs on this computer. There’s no sign-in or telemetry.
 
@@ -31,22 +37,6 @@ Check that Studio is up to date and that its MCP connection is enabled. The app 
 This checks the local helper directly. Your assistant may have separate permissions or configuration. The only tool call is `list_roblox_studios`, if available. No scripts run inside the place. No app settings are changed. Windows signature validation and the official helper may use their own system services. The helper is not included.
 
 Independent project, unaffiliated with Roblox.
-
-## Building the Windows app
-
-Developers need Windows x64, Python 3.11 or newer and the official Node.js 26.15.1 Windows x64 ZIP. Verify the ZIP against the official checksums and extract it. Pass the full path to that copy of node.exe to the build script.
-
-```powershell
-python build.py "C:\Tools\node-v26.15.1-win-x64\node.exe"
-```
-
-The executable in **build** includes the UI, worker, runtime and licences. No extra files are needed at runtime. To test it, set TEST_EXE to its full path before running the browser test. The test launches the app in an empty folder with only the Windows system directory on PATH.
-
-## Examples
-
-The screenshots use a simulated reply. The tools and session count on your computer will vary.
-
-Check the helper, session count and tool list.
 
 ![Check the helper, session count and tool list.](docs/example.png)
 
